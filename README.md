@@ -1,6 +1,6 @@
 # Тут
 
-Invitation-only business card website written in PHP.
+Invitation-only business card website written in PHP, styled after Web 1.0 and the phpBB subSilver theme.
 
 ## Dependencies
 
