@@ -30,10 +30,14 @@ if ($problems === [] && is_installed()) {
 
 $errors = [];
 $username = '';
+$first_invites = '3';
+$form = settings_form_current();
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $problems === []) {
     csrf_require();
+    $form = settings_form_read();
     $username = post_str('username');
     $password = post_str('password');
+    $first_invites = post_str('first_invites');
     $error = username_error($username);
     if ($error !== null) {
         $errors[] = $error;
@@ -44,12 +48,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $problems === []) {
     } elseif ($password !== post_str('password2')) {
         $errors[] = 'The passwords do not match.';
     }
+    if (!ctype_digit($first_invites) || (int) $first_invites > 20) {
+        $errors[] = 'The number of first invitations must be a number from 0 to 20.';
+    }
+    $errors = array_merge($errors, settings_errors($form));
     if ($errors === []) {
         if (db_val("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'users'") === 0) {
             db_install_schema();
         }
+        settings_save($form);
         $id = user_create($username, $password, 'admin', null);
         $admin = db_row('SELECT * FROM users WHERE id = ?', [$id]);
+        for ($i = 0; $i < (int) $first_invites; $i++) {
+            invite_create($id, 'first invitations');
+        }
         audit('install', '', $admin);
         login_user($admin);
         flash_set('Installation complete.');
@@ -74,8 +86,12 @@ errors_box($errors);
 if ($problems === []) {
     echo '<form method="post" action="' . e(url('install.php')) . '">' . csrf_field();
     echo '<table class="forumline" width="100%" cellspacing="1" cellpadding="4" border="0">';
-    echo '<tr><th colspan="2" align="left">Create the administrator account</th></tr>';
-    echo '<tr><td class="row1" width="30%"><b>Username:</b></td><td class="row2"><input type="text" name="username" size="25" maxlength="20" value="' . e($username) . '"></td></tr>';
+    echo '<tr><th colspan="2" align="left">Board settings</th></tr>';
+    echo settings_rows_html($form);
+    echo '<tr><td class="row1"><b>First invitations</b><br><span class="gensmall">How many codes to create for the administrator</span></td>'
+        . '<td class="row2"><input type="text" name="first_invites" size="5" maxlength="2" value="' . e($first_invites) . '"></td></tr>';
+    echo '<tr><th colspan="2" align="left">Administrator account</th></tr>';
+    echo '<tr><td class="row1"><b>Username:</b></td><td class="row2"><input type="text" name="username" size="25" maxlength="20" value="' . e($username) . '"></td></tr>';
     echo '<tr><td class="row1"><b>Password:</b></td><td class="row2"><input type="password" name="password" size="25" maxlength="72"></td></tr>';
     echo '<tr><td class="row1"><b>Confirm password:</b></td><td class="row2"><input type="password" name="password2" size="25" maxlength="72"></td></tr>';
     echo '<tr><td class="cat" colspan="2" align="center"><input type="submit" class="mainoption" value="Install"></td></tr>';
