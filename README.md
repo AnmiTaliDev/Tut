@@ -18,11 +18,9 @@ For a local run:
 php -S 127.0.0.1:8080 -t public
 ```
 
-Open `/install.php` in a browser and create the administrator account. The installer creates the database in `data/tut.sqlite` and refuses to run again once a user exists.
+Open `/install.php` in a browser, fill in the board settings and create the administrator account. The installer creates the database in `data/tut.sqlite` and refuses to run again once a user exists.
 
-Site name, tagline, limits and the source code link are set in `src/config.php`. The link in `source_url` is shown in the page footer and should point to the published source of the running version, as required by the AGPL.
-
-Board settings (welcome message, registration switch, invitation quota and lifetime, page size) are changed in the admin panel.
+Board settings (site name, tagline, time zone, source code address, welcome message, registration switch, invitation quota and lifetime, page size) can be changed later in the admin panel. The source code address is shown in the page footer and should point to the published source of the running version, as required by the AGPL. Upload and text limits are set in `src/config.php`.
 
 ## Administration
 
