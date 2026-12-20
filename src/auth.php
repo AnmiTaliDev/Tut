@@ -18,7 +18,7 @@ function current_user(): ?array
     }
     $loaded = true;
     $id = $_SESSION['uid'] ?? null;
-    if (!is_int($id)) {
+    if (!is_int($id) || (defined('TUT_INSTALLER') && !is_installed())) {
         return null;
     }
     $row = db_row('SELECT * FROM users WHERE id = ?', [$id]);
