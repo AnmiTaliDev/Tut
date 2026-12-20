@@ -21,14 +21,14 @@ function page_head(string $title, string $active = ''): void
     }
     echo '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">' . "\n";
     echo '<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">';
-    echo '<title>' . e($title) . ' - ' . e(cfg('site_name')) . '</title>';
+    echo '<title>' . e($title) . ' - ' . e(setting('site_name')) . '</title>';
     echo '<link rel="stylesheet" type="text/css" href="' . e(url('assets/style.css')) . '"></head><body>';
     echo '<a name="top"></a>';
     echo '<table class="wrap" width="100%" cellspacing="0" cellpadding="10" border="0"><tr><td class="bodyline">';
     echo '<table width="100%" cellspacing="0" cellpadding="0" border="0"><tr>';
     echo '<td class="logocell" valign="middle"><a href="' . e(url('index.php')) . '" class="logolink">'
-        . '<span class="logo">' . e(cfg('site_name')) . '</span></a><br>'
-        . '<span class="tagline">' . e(cfg('tagline')) . '</span></td>';
+        . '<span class="logo">' . e(setting('site_name')) . '</span></a><br>'
+        . '<span class="tagline">' . e(setting('tagline')) . '</span></td>';
     echo '<td class="logocell" align="right" valign="middle"><span class="gensmall">'
         . ($user !== null ? 'Logged in as <b>' . e($user['username']) . '</b>' : 'You are not logged in')
         . '</span></td></tr></table>';
@@ -40,12 +40,12 @@ function page_head(string $title, string $active = ''): void
     }
     echo implode(' &nbsp;|&nbsp; ', $links);
     echo '</td></tr></table><br>';
-    echo '<span class="nav"><a href="' . e(url('index.php')) . '">' . e(cfg('site_name')) . ' Index</a></span><br><br>';
+    echo '<span class="nav"><a href="' . e(url('index.php')) . '">' . e(setting('site_name')) . ' Index</a></span><br><br>';
 }
 
 function page_foot(): void
 {
-    $source = cfg('source_url');
+    $source = setting('source_url');
     echo '<br><div class="copyright">Powered by <b>Tut</b> &copy; ' . e(cfg('since')) . ' ' . e(cfg('owner'))
         . '. Released under the GNU Affero General Public License, version 3 only.';
     if ($source !== '') {

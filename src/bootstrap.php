@@ -25,7 +25,7 @@ function handle_exception(Throwable $error): void
 
 ini_set('display_errors', '0');
 set_exception_handler('handle_exception');
-date_default_timezone_set(cfg('timezone'));
+date_default_timezone_set(setting('timezone'));
 mb_internal_encoding('UTF-8');
 
 header("Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'");
